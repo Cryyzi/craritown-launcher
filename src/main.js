@@ -13,6 +13,7 @@ const { ensureJava } = require('./core/java');
 const { ensureNeoForge } = require('./core/neoforge');
 const { pingServer } = require('./core/server-status');
 const { Presence } = require('./core/discord');
+const { ensureServerInList } = require('./core/servers-list');
 
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'launcher.config.json'), 'utf8'));
 const manifestUrl =
@@ -59,6 +60,30 @@ function createWindow() {
     autoHideMenuBar: true,
     icon: path.join(__dirname, '..', 'assets', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true },
+  });
+  // Diagnostic : erreurs de la page copiées dans le terminal et dans launcher.log
+  win.webContents.on('console-message', (e) => {
+    if (e.level === 'warning' || e.level === 'error') {
+      const m = `[page] ${e.message} (${path.basename(e.sourceId || '')}:${e.lineNumber})`;
+      console.log(m); log(m);
+    }
+  });
+  win.webContents.on('did-fail-load', (_e, code, desc, url) => { const m = `[page] échec de chargement ${code} ${desc} ${url}`; console.log(m); log(m); });
+  let pageLoaded = false;
+  win.webContents.on('did-finish-load', () => { pageLoaded = true; });
+  win.webContents.on('render-process-gone', (_e, d) => {
+    const m = `[page] processus arrêté : ${d.reason} (code ${d.exitCode}) — Electron ${process.versions.electron}`;
+    console.log(m); log(m);
+    // Plantage dès l'ouverture (souvent un antivirus qui bloque la protection « sandbox » de Chromium) :
+    // on retient le réglage et on relance automatiquement sans cette protection.
+    if (!settings.get('noSandbox') && d.reason !== 'clean-exit') {
+      settings.set('noSandbox', true);
+      log('Relance automatique sans sandbox');
+      app.relaunch();
+      app.exit(0);
+    } else if (pageLoaded) {
+      win.reload();
+    }
   });
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
 }
@@ -183,7 +208,16 @@ async function play(repair) {
   const res = await syncModpack(manifest, gameDir, progress, { repair });
   log(`Mods : ${res.downloaded} téléchargé(s), ${res.removed} supprimé(s)`);
 
-  // 5. Lancement
+  // 5. Serveur ajouté en tête de la liste multijoueur
+  if (manifest.server && manifest.server.address) {
+    try {
+      if (await ensureServerInList(gameDir, config.name, manifest.server.address, manifest.server.port)) log('Serveur ajouté à la liste multijoueur');
+    } catch (e) {
+      log(`servers.dat : ${e.message}`);
+    }
+  }
+
+  // 6. Lancement
   progress({ phase: 'step', label: 'Démarrage de Minecraft' });
   const resolved = await Version.parse(gameDir, versionId);
   const mem = settings.get('maxMemory') || (manifest.memory && manifest.memory.recommended) || 4096;
@@ -244,6 +278,11 @@ function setupAutoUpdate() {
     log(`Auto-update indisponible : ${e.message}`);
   }
 }
+
+// Évite l'écran noir sur certaines cartes graphiques / pilotes
+app.disableHardwareAcceleration();
+// Mode de secours, activé tout seul si la page a planté au démarrage (voir createWindow)
+if (settings.get('noSandbox')) app.commandLine.appendSwitch('no-sandbox');
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();
