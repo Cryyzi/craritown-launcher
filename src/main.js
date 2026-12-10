@@ -15,6 +15,7 @@ const { pingServer } = require('./core/server-status');
 const { Presence } = require('./core/discord');
 const { ensureServerInList } = require('./core/servers-list');
 const propwash = require('./core/propwash');
+const { RadioReader } = require('./core/radio-sdl');
 
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'launcher.config.json'), 'utf8'));
 const manifestUrl =
@@ -201,6 +202,15 @@ function applyPendingRadio() {
   }
 }
 
+const radio = new RadioReader((ch, data) => send(ch, data), (l) => log(l));
+ipcMain.handle('radioStart', async () => {
+  const res = radio.start();
+  if (!res.ok) log(`Radiocommande : SDL indisponible (${res.error}), repli sur l'API Gamepad`);
+  return res;
+});
+ipcMain.handle('radioStop', async () => radio.stop());
+ipcMain.handle('radioSelect', async (_e, id) => radio.select(id));
+
 ipcMain.handle('radioState', async () => ({
   pending: settings.get('radioPending') || null,
   last: settings.get('radioLast') || null,
@@ -209,7 +219,7 @@ ipcMain.handle('radioState', async () => ({
 
 ipcMain.handle('radioSave', async (_e, setup) => {
   if (gameRunning) throw new Error('Ferme Minecraft avant d\'enregistrer : le jeu écraserait le réglage en quittant.');
-  if (!setup || (!Number.isInteger(setup.vendor) && !setup.name)) throw new Error('Radio non reconnue.');
+  if (!setup || (!setup.guid && !Number.isInteger(setup.vendor) && !setup.name)) throw new Error('Radio non reconnue.');
   const res = propwash.apply(gameDir, setup);
   if (res.applied) {
     settings.set('radioPending', undefined);
@@ -229,6 +239,7 @@ async function play(repair) {
   const progress = (p) => send('progress', p);
   fs.mkdirSync(gameDir, { recursive: true });
   log(`--- Lancement (réparation : ${repair}) ---`);
+  radio.stop(); // le jeu lit la radio lui-même
 
   // 1. Compte
   const stored = settings.get('account');

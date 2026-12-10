@@ -11,6 +11,7 @@
     "release": "electron-builder --win --config electron-builder.config.js --publish always"
   },
   "dependencies": {
+    "@kmamal/sdl": "1.0.0-12",
     "@xhayper/discord-rpc": "^1.5.1",
     "@xmcl/core": "^2.16.3",
     "electron-updater": "^6.8.11",
