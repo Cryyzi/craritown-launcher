@@ -91,8 +91,9 @@ button.link:hover { color: var(--text); border-left-color: var(--accent); backgr
 .tagline:empty { display: none; }
 .hero-title { font: 700 46px var(--display); text-transform: uppercase; letter-spacing: 1px; line-height: 1;
   text-shadow: 0 2px 24px rgba(0,0,0,.7); }
-.server { color: #C3CADA; margin-top: 8px; text-shadow: 0 1px 8px rgba(0,0,0,.9); }
-.server b { color: var(--text); font-weight: 600; }
+.server { color: var(--muted); opacity: .7; font-size: 11.5px; margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.server b { font-weight: 600; }
 
 /* ---- Actualités ---- */
 .news { padding: 8px 40px 20px; }
@@ -187,3 +188,69 @@ button.discord small { display: block; color: var(--muted); font: 400 11px var(-
 .heads { display: flex; gap: 5px; justify-content: flex-end; margin-top: 8px; }
 .heads img { width: 26px; height: 26px; image-rendering: pixelated; box-shadow: 0 0 0 1px rgba(34,211,238,.6); background: #000; }
 .heads .more { font: 600 12px var(--display); color: var(--hud); align-self: center; margin-left: 4px; }
+
+/* ---- Radiocommande ---- */
+.radio { width: 820px; max-width: 94vw; max-height: 94vh; overflow: auto; }
+.radio-head { display: flex; align-items: center; justify-content: space-between; }
+.radio-head h2 { margin: 0; }
+#radioNote:empty { display: none; }
+.radio-grid { display: grid; grid-template-columns: 1fr 300px; gap: 22px; margin-top: 14px; min-height: 300px; }
+.radio label { margin-top: 12px; font: 600 12px var(--display); text-transform: uppercase; letter-spacing: .8px; color: var(--muted); }
+.radio select { width: 100%; margin-top: 6px; padding: 8px 10px; background: var(--panel2); color: var(--text);
+  border: 1px solid var(--line); font: 500 14px var(--body); }
+.radio p { line-height: 1.5; }
+.radio .warn { color: #FCD34D; }
+.radio .step { display: flex; flex-direction: column; gap: 2px; margin-bottom: 6px; }
+.radio .step span { font: 600 11px var(--display); color: var(--hud); letter-spacing: 1.5px; text-transform: uppercase; }
+.radio .step b { font: 700 20px var(--display); }
+.radio .detect { margin-top: 14px; padding: 12px 14px; background: var(--panel2); box-shadow: inset 0 0 0 1px var(--line);
+  font: 600 14px var(--display); color: var(--hud); }
+.radio .waiting { display: flex; gap: 8px; align-items: center; color: var(--hud); font: 600 13px var(--display); margin-top: 18px; }
+.radio .waiting .dot { background: var(--hud); animation: pulse 1.8s infinite; }
+.radio .cal { display: flex; flex-wrap: wrap; gap: 8px; }
+.radio .cal span { padding: 5px 9px; background: var(--panel2); font: 600 12px var(--display); color: var(--muted); }
+.radio .cal span.ok { color: #4ADE80; box-shadow: inset 0 0 0 1px #4ADE80; }
+.radio .sum { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.radio .sum td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.radio .sum td:first-child { color: var(--muted); width: 40%; }
+.radio .result { padding: 12px 14px; background: var(--panel2); box-shadow: inset 0 0 0 1px var(--hud); line-height: 1.5; }
+.radio .result.ok { box-shadow: inset 0 0 0 1px #4ADE80; }
+.radio-monitor { display: flex; flex-direction: column; gap: 6px; padding: 12px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line);
+  align-self: start; max-height: 420px; overflow: auto; }
+.radio-monitor:empty { display: none; }
+.radio-monitor .ch { display: grid; grid-template-columns: 62px 1fr 40px; gap: 8px; align-items: center; font: 600 11px var(--display); }
+.radio-monitor .n { color: var(--muted); text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; overflow: hidden; }
+.radio-monitor .v { color: var(--hud); text-align: right; }
+.radio-monitor .track { height: 8px; background: var(--panel2); position: relative; overflow: hidden; }
+.radio-monitor .track i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, rgba(34,211,238,.25), var(--hud)); }
+.radio-monitor .btns { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.radio-monitor .btns span { width: 22px; height: 22px; display: grid; place-items: center; font: 600 10px var(--display);
+  background: var(--panel2); color: var(--muted); }
+.radio-monitor .btns span.on { background: var(--accent); color: #140700; }
+
+/* Radio animée de l'assistant */
+.radio-art { display: block; width: 270px; margin: 4px auto 10px; overflow: visible; }
+.radio-art .body { fill: var(--panel2); stroke: var(--line); stroke-width: 2; }
+.radio-art .ant { stroke: var(--muted); stroke-width: 6; stroke-linecap: round; }
+.radio-art .scr { fill: #0B0E13; stroke: rgba(34,211,238,.5); }
+.radio-art .gb { fill: #0F141D; stroke: var(--line); stroke-width: 2; }
+.radio-art .gx { stroke: rgba(134,145,166,.25); stroke-width: 1.5; }
+.radio-art .ar { fill: var(--hud); opacity: .8; }
+.radio-art .st { fill: #2A3448; stroke: var(--muted); stroke-width: 2; }
+.radio-art .sc { fill: var(--muted); }
+.radio-art .stick[class*="mv-"]:not(.mv-center) .st { stroke: var(--accent); fill: rgba(255,107,26,.25); }
+.radio-art .stick[class*="mv-"]:not(.mv-center) .sc { fill: var(--accent); }
+.radio-art .sw { fill: #2A3448; stroke: var(--muted); }
+.radio-art .sw.blink { animation: swBlink 1.2s infinite; }
+.radio-art .mv-throttle { animation: mvThrottle 1.8s ease-in-out infinite; }
+.radio-art .mv-up { animation: mvUp 1.6s ease-in-out infinite; }
+.radio-art .mv-right { animation: mvRight 1.6s ease-in-out infinite; }
+.radio-art .mv-circle { animation: mvCircle 1.8s linear infinite; }
+@keyframes mvThrottle { 0%, 15% { transform: translate(0, 30px); } 50%, 80% { transform: translate(0, -30px); } 100% { transform: translate(0, 30px); } }
+@keyframes mvUp { 0%, 15% { transform: translate(0, 0); } 45%, 80% { transform: translate(0, -30px); } 100% { transform: translate(0, 0); } }
+@keyframes mvRight { 0%, 15% { transform: translate(0, 0); } 45%, 80% { transform: translate(30px, 0); } 100% { transform: translate(0, 0); } }
+@keyframes mvCircle {
+  0% { transform: translate(30px, 0); } 12.5% { transform: translate(21px, 21px); } 25% { transform: translate(0, 30px); }
+  37.5% { transform: translate(-21px, 21px); } 50% { transform: translate(-30px, 0); } 62.5% { transform: translate(-21px, -21px); }
+  75% { transform: translate(0, -30px); } 87.5% { transform: translate(21px, -21px); } 100% { transform: translate(30px, 0); } }
+@keyframes swBlink { 0%, 100% { fill: #2A3448; stroke: var(--muted); } 50% { fill: rgba(255,107,26,.35); stroke: var(--accent); } }
