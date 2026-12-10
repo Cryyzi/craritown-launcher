@@ -135,6 +135,30 @@
     return left ? 'gauche' : 'droit';
   }
 
+  // Radio animée : montre quel manche bouger et dans quel sens.
+  // anim : { left, right } avec 'up' | 'right' | 'circle' | 'center' | 'down', ou switches: true
+  function radioArt(anim = {}) {
+    const gimbal = (cx, a) => `
+      <g transform="translate(${cx} 118)">
+        <rect x="-44" y="-44" width="88" height="88" rx="14" class="gb"/>
+        <path d="M-34 0H34M0 -34V34" class="gx"/>
+        ${a === 'up' || a === 'throttle' ? '<path d="M0 -41 L-7 -31 H7 Z" class="ar"/>' : a === 'right' ? '<path d="M41 0 L31 -7 V7 Z" class="ar"/>' : ''}
+        <g class="stick ${a ? 'mv-' + a : ''}"><circle r="11" class="st"/><circle r="4" class="sc"/></g>
+      </g>`;
+    const sw = (x) => `<rect x="${x}" y="22" width="10" height="26" rx="3" class="sw ${anim.switches ? 'blink' : ''}"/>`;
+    return `<svg class="radio-art" viewBox="0 0 300 200" aria-hidden="true">
+      <path d="M150 6 V-30" class="ant"/>
+      <rect x="10" y="40" width="280" height="150" rx="34" class="body"/>
+      ${[40, 62, 228, 250].map(sw).join('')}
+      <rect x="122" y="60" width="56" height="34" rx="4" class="scr"/>
+      ${gimbal(78, anim.left)}${gimbal(222, anim.right)}
+    </svg>`;
+  }
+  const stickArt = (stick, dir) => {
+    const isLeft = side(stick) === 'gauche';
+    return radioArt({ left: isLeft ? dir : 'center', right: isLeft ? 'center' : dir });
+  };
+
   function header(step, total, title) {
     return `<div class="step"><span>Étape ${step} / ${total}</span><b>${title}</b></div>`;
   }
@@ -144,7 +168,7 @@
     const p = pad();
     const base = p.axes.slice();
     let hold = null;
-    body.innerHTML = `${header(i + 1, 6, s.label)}
+    body.innerHTML = `${header(i + 1, 6, s.label)}${stickArt(s, s.key === 'throttle' ? 'throttle' : s.vertical ? 'up' : 'right')}
       <p>${i === 0 ? 'Laisse les gaz <b>en bas</b> et les autres manches au centre. Ensuite, ' : 'Relâche tout, puis '}${s.ask}</p>
       <p class="muted small">Manche ${side(s)} en mode ${setup.stickMode.slice(-1)}.</p>
       <div class="detect" id="rDetect">En attente du mouvement…</div>
@@ -175,7 +199,7 @@
   function showCalibration() {
     const range = {};
     STICKS.forEach((s) => { range[s.key] = { min: Infinity, max: -Infinity }; });
-    body.innerHTML = `${header(5, 6, 'Calibrage')}
+    body.innerHTML = `${header(5, 6, 'Calibrage')}${radioArt({ left: 'circle', right: 'circle' })}
       <p>Fais de <b>grands cercles avec les deux manches</b>, jusqu'aux butées, pendant quelques secondes.</p>
       <div class="cal" id="rCal"></div>
       <p>Puis lâche les manches au centre, <b>gaz en bas</b>, et valide.</p>
@@ -215,7 +239,7 @@
     let hold = null;
     let found = null;
     const cur = setup.switches[sw.key];
-    body.innerHTML = `${header(6, 6, `Inters : ${sw.label} (${i + 1}/${SWITCHES.length})`)}
+    body.innerHTML = `${header(6, 6, `Inters : ${sw.label} (${i + 1}/${SWITCHES.length})`)}${radioArt({ switches: true })}
       <p class="muted small">${sw.hint}</p>
       <p>Mets l'inter que tu veux utiliser en position <b>active</b>. Le launcher retient cette position.</p>
       <div class="detect" id="rDetect">${cur ? describe(cur) + ' (déjà choisi)' : 'En attente d\'un inter…'}</div>

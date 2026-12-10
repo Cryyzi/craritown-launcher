@@ -189,7 +189,7 @@ button.discord small { display: block; color: var(--muted); font: 400 11px var(-
 .heads .more { font: 600 12px var(--display); color: var(--hud); align-self: center; margin-left: 4px; }
 
 /* ---- Radiocommande ---- */
-.radio { width: 820px; max-width: 94vw; }
+.radio { width: 820px; max-width: 94vw; max-height: 94vh; overflow: auto; }
 .radio-head { display: flex; align-items: center; justify-content: space-between; }
 .radio-head h2 { margin: 0; }
 #radioNote:empty { display: none; }
@@ -226,3 +226,30 @@ button.discord small { display: block; color: var(--muted); font: 400 11px var(-
 .radio-monitor .btns span { width: 22px; height: 22px; display: grid; place-items: center; font: 600 10px var(--display);
   background: var(--panel2); color: var(--muted); }
 .radio-monitor .btns span.on { background: var(--accent); color: #140700; }
+
+/* Radio animée de l'assistant */
+.radio-art { display: block; width: 270px; margin: 4px auto 10px; overflow: visible; }
+.radio-art .body { fill: var(--panel2); stroke: var(--line); stroke-width: 2; }
+.radio-art .ant { stroke: var(--muted); stroke-width: 6; stroke-linecap: round; }
+.radio-art .scr { fill: #0B0E13; stroke: rgba(34,211,238,.5); }
+.radio-art .gb { fill: #0F141D; stroke: var(--line); stroke-width: 2; }
+.radio-art .gx { stroke: rgba(134,145,166,.25); stroke-width: 1.5; }
+.radio-art .ar { fill: var(--hud); opacity: .8; }
+.radio-art .st { fill: #2A3448; stroke: var(--muted); stroke-width: 2; }
+.radio-art .sc { fill: var(--muted); }
+.radio-art .stick[class*="mv-"]:not(.mv-center) .st { stroke: var(--accent); fill: rgba(255,107,26,.25); }
+.radio-art .stick[class*="mv-"]:not(.mv-center) .sc { fill: var(--accent); }
+.radio-art .sw { fill: #2A3448; stroke: var(--muted); }
+.radio-art .sw.blink { animation: swBlink 1.2s infinite; }
+.radio-art .mv-throttle { animation: mvThrottle 1.8s ease-in-out infinite; }
+.radio-art .mv-up { animation: mvUp 1.6s ease-in-out infinite; }
+.radio-art .mv-right { animation: mvRight 1.6s ease-in-out infinite; }
+.radio-art .mv-circle { animation: mvCircle 1.8s linear infinite; }
+@keyframes mvThrottle { 0%, 15% { transform: translate(0, 30px); } 50%, 80% { transform: translate(0, -30px); } 100% { transform: translate(0, 30px); } }
+@keyframes mvUp { 0%, 15% { transform: translate(0, 0); } 45%, 80% { transform: translate(0, -30px); } 100% { transform: translate(0, 0); } }
+@keyframes mvRight { 0%, 15% { transform: translate(0, 0); } 45%, 80% { transform: translate(30px, 0); } 100% { transform: translate(0, 0); } }
+@keyframes mvCircle {
+  0% { transform: translate(30px, 0); } 12.5% { transform: translate(21px, 21px); } 25% { transform: translate(0, 30px); }
+  37.5% { transform: translate(-21px, 21px); } 50% { transform: translate(-30px, 0); } 62.5% { transform: translate(-21px, -21px); }
+  75% { transform: translate(0, -30px); } 87.5% { transform: translate(21px, -21px); } 100% { transform: translate(30px, 0); } }
+@keyframes swBlink { 0%, 100% { fill: #2A3448; stroke: var(--muted); } 50% { fill: rgba(255,107,26,.35); stroke: var(--accent); } }
