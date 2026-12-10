@@ -14,6 +14,8 @@ const { ensureNeoForge } = require('./core/neoforge');
 const { pingServer } = require('./core/server-status');
 const { Presence } = require('./core/discord');
 const { ensureServerInList } = require('./core/servers-list');
+const propwash = require('./core/propwash');
+const { RadioReader } = require('./core/radio-sdl');
 
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'launcher.config.json'), 'utf8'));
 const manifestUrl =
@@ -29,6 +31,7 @@ const settings = new Settings(path.join(app.getPath('userData'), 'settings.json'
 
 let win;
 let busy = false;
+let gameRunning = false;
 let session = null; // session Minecraft en mémoire (jamais écrite sur le disque)
 let lastManifest = null;
 let lastStatus = null;
@@ -180,11 +183,63 @@ ipcMain.handle('play', async (_e, opts = {}) => {
   }
 });
 
+// ---------- Radiocommande PropWash ----------
+// Réglage en attente : la radio n'a pas encore été vue par le jeu, on l'appliquera dès que possible.
+function applyPendingRadio() {
+  const pending = settings.get('radioPending');
+  if (!pending) return null;
+  try {
+    const res = propwash.apply(gameDir, pending);
+    if (res.applied) {
+      settings.set('radioPending', undefined);
+      settings.set('radioLast', { ...res, at: Date.now() });
+      log(`Radiocommande appliquée (${res.usb}, GUID ${res.guid})`);
+    }
+    return res;
+  } catch (e) {
+    log(`Radiocommande : ${e.message}`);
+    return null;
+  }
+}
+
+const radio = new RadioReader((ch, data) => send(ch, data), (l) => log(l));
+ipcMain.handle('radioStart', async () => {
+  const res = radio.start();
+  if (!res.ok) log(`Radiocommande : SDL indisponible (${res.error}), repli sur l'API Gamepad`);
+  return res;
+});
+ipcMain.handle('radioStop', async () => radio.stop());
+ipcMain.handle('radioSelect', async (_e, id) => radio.select(id));
+
+ipcMain.handle('radioState', async () => ({
+  pending: settings.get('radioPending') || null,
+  last: settings.get('radioLast') || null,
+  gameRunning,
+}));
+
+ipcMain.handle('radioSave', async (_e, setup) => {
+  if (gameRunning) throw new Error('Ferme Minecraft avant d\'enregistrer : le jeu écraserait le réglage en quittant.');
+  if (!setup || (!setup.guid && !Number.isInteger(setup.vendor) && !setup.name)) throw new Error('Radio non reconnue.');
+  const res = propwash.apply(gameDir, setup);
+  if (res.applied) {
+    settings.set('radioPending', undefined);
+    settings.set('radioLast', { ...res, at: Date.now() });
+    log(`Radiocommande enregistrée (${res.usb}, GUID ${res.guid})`);
+  } else {
+    settings.set('radioPending', setup);
+    log(`Radiocommande en attente (${res.usb || setup.name} jamais vue par le jeu)`);
+  }
+  return res;
+});
+
+ipcMain.handle('radioForget', async () => { settings.set('radioPending', undefined); });
+
 // ---------- Lancement ----------
 async function play(repair) {
   const progress = (p) => send('progress', p);
   fs.mkdirSync(gameDir, { recursive: true });
   log(`--- Lancement (réparation : ${repair}) ---`);
+  radio.stop(); // le jeu lit la radio lui-même
 
   // 1. Compte
   const stored = settings.get('account');
@@ -217,7 +272,10 @@ async function play(repair) {
     }
   }
 
-  // 6. Lancement
+  // 6. Réglage radiocommande en attente (si le jeu a déjà vu la radio)
+  applyPendingRadio();
+
+  // 7. Lancement
   progress({ phase: 'step', label: 'Démarrage de Minecraft' });
   const resolved = await Version.parse(gameDir, versionId);
   const mem = settings.get('maxMemory') || (manifest.memory && manifest.memory.recommended) || 4096;
@@ -241,6 +299,7 @@ async function play(repair) {
   child.stdout && child.stdout.pipe(gameLog);
   child.stderr && child.stderr.pipe(gameLog);
   const started = Date.now();
+  gameRunning = true;
   progress({ phase: 'launched' });
   presence.playing(config.name, lastStatus && lastStatus.players);
 
@@ -250,6 +309,10 @@ async function play(repair) {
 
   child.on('exit', (code) => {
     log(`Jeu fermé (code ${code})`);
+    gameRunning = false;
+    // Le jeu vient peut-être de découvrir la radio : on applique le réglage en attente.
+    const radio = applyPendingRadio();
+    if (radio && radio.applied) send('radioApplied', radio);
     presence.inLauncher();
     const crashed = code !== 0 && Date.now() - started < 5 * 60 * 1000;
     if (!crashed && settings.get('afterLaunch') === 'quit') return app.quit();

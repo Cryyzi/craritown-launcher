@@ -30,6 +30,7 @@
       <div class="side-actions">
         <button class="link" data-open="game"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg>Dossier du jeu</button>
         <button class="link" data-open="logs"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Logs</button>
+        <button class="link" id="radioBtn"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8" cy="14" r="2"/><circle cx="16" cy="14" r="2"/><path d="M7 8V3M17 8V5"/></svg>Radiocommande</button>
         <button class="link" id="settingsBtn"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Paramètres</button>
       </div>
       <div class="foot" id="foot"></div>
@@ -48,7 +49,6 @@
           <div class="hero-content">
             <div class="tagline" id="tagline"></div>
             <div class="hero-title" id="heroTitle">Bienvenue !</div>
-            <div class="server" id="server"></div>
           </div>
         </section>
 
@@ -66,6 +66,7 @@
           <div class="status" id="status">Prêt au décollage</div>
           <div class="bar"><div class="fill" id="fill"></div></div>
           <div class="sub" id="sub"></div>
+          <div class="server" id="server"></div>
         </div>
         <button class="play" id="play">JOUER</button>
       </section>
@@ -102,6 +103,19 @@
     </div>
   </dialog>
 
+  <dialog id="radio" class="radio">
+    <div class="radio-head">
+      <h2>Radiocommande</h2>
+      <button class="secondary" id="closeRadio">Fermer</button>
+    </div>
+    <p class="muted small" id="radioNote"></p>
+    <div class="radio-grid">
+      <div id="radioBody"></div>
+      <div class="radio-monitor" id="radioMonitor"></div>
+    </div>
+  </dialog>
+
   <script src="renderer.js"></script>
+  <script src="radio.js"></script>
 </body>
 </html>
