@@ -70,17 +70,21 @@
   }
 
   // ---------- Écrans ----------
-  function showDevice() {
+  function pickPad() {
     const list = pads();
     if (padIndex == null || !list.some((p) => p.index === padIndex)) {
       const best = list.find(isRadio) || list[0];
       padIndex = best ? best.index : null;
     }
+  }
+
+  function showDevice() {
     ui = { name: 'device', key: '', tick: () => {
       const key = pads().map((p) => p.index + p.id).join('|');
       if (key !== ui.key) { ui.key = key; draw(); }
     } };
     const draw = () => {
+      pickPad(); // la radio n'apparaît souvent qu'après un premier mouvement
       const list = pads();
       if (!list.length) {
         body.innerHTML = `<p>Branche ta radio en USB et choisis le mode <b>Joystick</b> (ou « USB HID ») sur son écran.</p>
@@ -95,15 +99,15 @@
         <label>Appareil</label>
         <select id="rPad">${list.map((x) => `<option value="${x.index}" ${x.index === padIndex ? 'selected' : ''}>${esc(nameOf(x))}</option>`).join('')}</select>
         <p class="muted small">${p ? `${p.axes.length} voies, ${p.buttons.length} boutons` : ''}${usb ? ` · USB ${usb.vendor.toString(16).padStart(4, '0')}:${usb.product.toString(16).padStart(4, '0')}` : ''}</p>
-        ${usb ? '' : '<p class="warn">Le launcher ne lit pas l\'identifiant USB de cet appareil, il ne pourra pas l\'enregistrer pour PropWash. Règle-le dans le jeu (touche K).</p>'}
+        ${!p || usb ? '' : '<p class="muted small">Identifiant USB non fourni par Windows : le launcher retrouvera la radio par son nom.</p>'}
         <label>Mode de manches</label>
         <select id="rMode">${Object.keys(MODES).map((m) => `<option value="${m}" ${m === mode ? 'selected' : ''}>Mode ${m.slice(-1)}${m === 'MODE_2' ? ' (le plus courant : gaz à gauche)' : ''}</option>`).join('')}</select>
         <p class="muted small">Bouge les manches : les barres à droite doivent réagir.</p>
-        <div class="dialog-actions"><button id="rStart" ${usb ? '' : 'disabled'}>Commencer le réglage</button></div>`;
+        <div class="dialog-actions"><button id="rStart" ${p ? '' : 'disabled'}>Commencer le réglage</button></div>`;
       $('rPad').onchange = (e) => { padIndex = +e.target.value; ui.key = ''; };
       $('rStart').onclick = () => {
         const cur = pad();
-        setup = { stickMode: $('rMode').value, name: nameOf(cur), axisCount: cur.axes.length, ...usbOf(cur), switches: {} };
+        setup = { stickMode: $('rMode').value, name: nameOf(cur), axisCount: cur.axes.length, ...(usbOf(cur) || {}), switches: {} };
         showStick(0);
       };
     };
