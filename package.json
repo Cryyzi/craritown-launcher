@@ -1,0 +1,28 @@
+{
+  "name": "modpack-launcher",
+  "version": "1.0.0",
+  "description": "Launcher Minecraft NeoForge pour mon serveur",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "pack": "node tools/build-pack.js",
+    "dist": "electron-builder --win --config electron-builder.config.js",
+    "release": "electron-builder --win --config electron-builder.config.js --publish always"
+  },
+  "dependencies": {
+    "@xhayper/discord-rpc": "^1.5.1",
+    "@xmcl/core": "^2.16.3",
+    "electron-updater": "^6.8.11",
+    "msmc": "^5.0.5"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "overrides": {
+    "@xmcl/unzip": "2.1.2"
+  },
+  "license": "MIT",
+  "author": "Toi"
+}

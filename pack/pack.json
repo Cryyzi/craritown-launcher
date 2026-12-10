@@ -1,0 +1,43 @@
+{
+  "packVersion": "1.0.0",
+  "minecraft": "26.3",
+  "neoforge": "26.3.0.119",
+
+  "server": {
+    "address": "craritown.hosterfy.eu",
+    "port": 25565,
+    "autoConnect": false
+  },
+
+  "memory": { "recommended": 6144 },
+
+  "keepPlayerChanges": ["options.txt"],
+
+  "banner": "news/banner.png",
+
+  "news": [
+    {
+      "title": "Saison 1 : décollage imminent",
+      "tag": "Annonce",
+      "date": "10/12/2026",
+      "image": "news/saison1.png",
+      "body": "CrariTown ouvre ses portes ! Survie moddée orientée technologie, usines à construire et drones FPV à piloter avec **PropWash**.\n\n**Au programme :**\n- Ouverture samedi à 20h\n- Un drone de départ offert à chaque joueur\n- Récompenses pour les premières usines automatisées",
+      "link": "https://discord.gg/prDmrzg6rW",
+      "linkLabel": "Rejoindre le Discord"
+    },
+    {
+      "title": "Première course de drones FPV",
+      "tag": "Événement",
+      "date": "20/12/2026",
+      "image": "news/course.png",
+      "body": "Circuit chronométré à travers la zone industrielle : 3 tours, des portes à franchir et un podium pour les plus rapides. Entraîne-toi dès maintenant sur la piste du spawn !"
+    },
+    {
+      "title": "Modpack 1.0.1",
+      "tag": "Mise à jour",
+      "date": "08/12/2026",
+      "image": "news/maj.png",
+      "body": "- Ajout de Jade pour voir les infos des machines\n- Mise à jour de PropWash\n- Correction d'un crash au chargement des chunks"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+const on = (channel) => (cb) => {
+  const listener = (_e, data) => cb(data);
+  ipcRenderer.on(channel, listener);
+  return () => ipcRenderer.removeListener(channel, listener);
+};
+
+contextBridge.exposeInMainWorld('launcher', {
+  state: () => ipcRenderer.invoke('state'),
+  manifest: () => ipcRenderer.invoke('manifest'),
+  serverStatus: () => ipcRenderer.invoke('serverStatus'),
+  login: () => ipcRenderer.invoke('login'),
+  logout: () => ipcRenderer.invoke('logout'),
+  play: (opts) => ipcRenderer.invoke('play', opts),
+  setSetting: (k, v) => ipcRenderer.invoke('setSetting', k, v),
+  openLink: (url) => ipcRenderer.invoke('openLink', url),
+  openFolder: (which) => ipcRenderer.invoke('openFolder', which),
+  installUpdate: () => ipcRenderer.invoke('installUpdate'),
+  onProgress: on('progress'),
+  onError: on('error'),
+  onAccount: on('account'),
+  onLauncherUpdate: on('launcherUpdate'),
+});

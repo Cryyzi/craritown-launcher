@@ -1,0 +1,216 @@
+{
+  "packVersion": "1.0.0",
+  "minecraft": "26.3",
+  "neoforge": "26.3.0.119",
+  "server": {
+    "address": "craritown.hosterfy.eu",
+    "port": 25565,
+    "autoConnect": false
+  },
+  "memory": {
+    "recommended": 6144
+  },
+  "banner": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/news/banner.png",
+  "news": [
+    {
+      "title": "Saison 1 : décollage imminent",
+      "tag": "Annonce",
+      "date": "10/12/2026",
+      "image": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/news/saison1.png",
+      "body": "CrariTown ouvre ses portes ! Survie moddée orientée technologie, usines à construire et drones FPV à piloter avec **PropWash**.\n\n**Au programme :**\n- Ouverture samedi à 20h\n- Un drone de départ offert à chaque joueur\n- Récompenses pour les premières usines automatisées",
+      "link": "https://discord.gg/prDmrzg6rW",
+      "linkLabel": "Rejoindre le Discord"
+    },
+    {
+      "title": "Première course de drones FPV",
+      "tag": "Événement",
+      "date": "20/12/2026",
+      "image": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/news/course.png",
+      "body": "Circuit chronométré à travers la zone industrielle : 3 tours, des portes à franchir et un podium pour les plus rapides. Entraîne-toi dès maintenant sur la piste du spawn !"
+    },
+    {
+      "title": "Modpack 1.0.1",
+      "tag": "Mise à jour",
+      "date": "08/12/2026",
+      "image": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/news/maj.png",
+      "body": "- Ajout de Jade pour voir les infos des machines\n- Mise à jour de PropWash\n- Correction d'un crash au chargement des chunks"
+    }
+  ],
+  "generatedAt": "2026-12-10T12:19:02.513Z",
+  "files": [
+    {
+      "path": "mods/appleskin-neoforge-mc26.3-3.0.10.jar",
+      "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/6vok7cLb/appleskin-neoforge-mc26.3-3.0.10.jar",
+      "sha1": "1eaf890236c4d0815a3bd0933fd55174ff6249cd",
+      "size": 80755
+    },
+    {
+      "path": "mods/appliedenergistics2-26.3.3-alpha.jar",
+      "url": "https://cdn.modrinth.com/data/XxWD5pD3/versions/xByGLM4z/appliedenergistics2-26.3.3-alpha.jar",
+      "sha1": "e10fbdd9813188e57daf6a4ab5db4e07b3cfbe7d",
+      "size": 8414741
+    },
+    {
+      "path": "mods/balm-neoforge-26.3-26.3.0.4.jar",
+      "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/7DRZpQu0/balm-neoforge-26.3-26.3.0.4.jar",
+      "sha1": "fe0489422af1c3a3df6a3c75389e1af88cf61b4c",
+      "size": 1191270
+    },
+    {
+      "path": "mods/Chunky-NeoForge-1.5.66.jar",
+      "url": "https://cdn.modrinth.com/data/fALzjamp/versions/sDFaDSkE/Chunky-NeoForge-1.5.66.jar",
+      "sha1": "d961dd43479967e343461c044546887a5193c0ef",
+      "size": 441998
+    },
+    {
+      "path": "mods/cloth-config-neoforge-26.3.161.jar",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/KWfYVFYi/cloth-config-neoforge-26.3.161.jar",
+      "sha1": "ee5ebff4e0894793fb82f21aa3a2ea332064bef4",
+      "size": 1135678
+    },
+    {
+      "path": "mods/easy_npc-neoforge-26.3-7.21.0.jar",
+      "url": "https://cdn.modrinth.com/data/Epm6R3P2/versions/uJZv4fq0/easy_npc-neoforge-26.3-7.21.0.jar",
+      "sha1": "0ae3dbcda8270b57d542627ec54f022bbec0cc95",
+      "size": 3282536
+    },
+    {
+      "path": "mods/easy_npc_bundle-neoforge-26.3-7.21.0.jar",
+      "url": "https://cdn.modrinth.com/data/CgGEe1h3/versions/1LRIkO1z/easy_npc_bundle-neoforge-26.3-7.21.0.jar",
+      "sha1": "589105939a973cd9f1d4a7ac7354d182e4091e3c",
+      "size": 25221
+    },
+    {
+      "path": "mods/easy_npc_config_ui-neoforge-26.3-7.21.0.jar",
+      "url": "https://cdn.modrinth.com/data/uTGjf7vA/versions/ZYJGmX9f/easy_npc_config_ui-neoforge-26.3-7.21.0.jar",
+      "sha1": "f2a3f72a18112c3c912a032ac26525734bd95940",
+      "size": 1040852
+    },
+    {
+      "path": "mods/energizedpower-3.0.13+26.3.x-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/6pku8gW1/versions/xClQ2mFW/energizedpower-3.0.13%2B26.3.x-neoforge.jar",
+      "sha1": "f7f836f68162b56bf5208d5eee4327c046740978",
+      "size": 6437652
+    },
+    {
+      "path": "mods/ferritecore-9.0.0-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/LtVvw4uS/ferritecore-9.0.0-neoforge.jar",
+      "sha1": "b8bfb14ba6ce7068aae08c3a132ca40bda6bd143",
+      "size": 71947
+    },
+    {
+      "path": "mods/guideme-26.3.7-alpha.jar",
+      "url": "https://cdn.modrinth.com/data/Ck4E7v7R/versions/fDhc3PEw/guideme-26.3.7-alpha.jar",
+      "sha1": "ce305981c7cb5fc79fe2fe7e75bf95d360646abe",
+      "size": 5327448
+    },
+    {
+      "path": "mods/Jade-mc26.3-NeoForge-26.3.5.jar",
+      "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/dVB8U7Td/Jade-mc26.3-NeoForge-26.3.5.jar",
+      "sha1": "add5199928930724adbe6f9dfaaf646bd1027294",
+      "size": 1084541
+    },
+    {
+      "path": "mods/jei-26.3-neoforge-31.25.0.136.jar",
+      "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/h0ChCCm1/jei-26.3-neoforge-31.25.0.136.jar",
+      "sha1": "550363026ee8cd5610da4b974155b6bf03590988",
+      "size": 7135063
+    },
+    {
+      "path": "mods/Mekanism-26.3-10.8.0.homebaked.jar",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/mods/Mekanism-26.3-10.8.0.homebaked.jar",
+      "sha1": "ac1c6f56d1e21e336f9ff961a6777dbb35de4483",
+      "size": 13727215
+    },
+    {
+      "path": "mods/MekanismGenerators-26.3-10.8.0.homebaked.jar",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/mods/MekanismGenerators-26.3-10.8.0.homebaked.jar",
+      "sha1": "c7acdeeacf2faea7be0fff1d974c2e285b7b39ed",
+      "size": 1130140
+    },
+    {
+      "path": "mods/MekanismTools-26.3-10.8.0.homebaked.jar",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/mods/MekanismTools-26.3-10.8.0.homebaked.jar",
+      "sha1": "b0be51521255b937a5679694e052696cf73697b9",
+      "size": 534068
+    },
+    {
+      "path": "mods/mezz_config-26.3-neoforge-0.7.3-standalone.jar",
+      "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/NNWyl1uV/mezz_config-26.3-neoforge-0.7.3-standalone.jar",
+      "sha1": "355efd1f31af47a5c1a10106f22d6b5d01db8ecf",
+      "size": 347853
+    },
+    {
+      "path": "mods/Modern-Dynamics-26.3.1.jar",
+      "url": "https://cdn.modrinth.com/data/fMpvLrnF/versions/g9RPRc85/Modern-Dynamics-26.3.1.jar",
+      "sha1": "35789678837fd9605c7fcff6ed5170cafcd274bf",
+      "size": 702192
+    },
+    {
+      "path": "mods/open-parties-and-claims-neoforge-26.3-0.34.1.jar",
+      "url": "https://cdn.modrinth.com/data/gF3BGWvG/versions/AJk0UZWH/open-parties-and-claims-neoforge-26.3-0.34.1.jar",
+      "sha1": "e4a1bb6b4dd7fd5bbbbbf7fd6762748d1f780ef6",
+      "size": 2050430
+    },
+    {
+      "path": "mods/Powah-9.0.0-alpha.jar",
+      "url": "https://cdn.modrinth.com/data/KZO4S4DO/versions/1vM3AToD/Powah-9.0.0-alpha.jar",
+      "sha1": "4f52453f62bef348e51b075c6e89b51302daa63a",
+      "size": 2698147
+    },
+    {
+      "path": "mods/propwash-neoforge-26.3-0.6.0.jar",
+      "url": "https://cdn.modrinth.com/data/BeyALe8X/versions/L7UtkgzY/propwash-neoforge-26.3-0.6.0.jar",
+      "sha1": "bbd1cf89ab676574594cdeed6b0fa394897e2360",
+      "size": 10077331
+    },
+    {
+      "path": "mods/shogi-neoforge-26.3-26.3.0.3.jar",
+      "url": "https://cdn.modrinth.com/data/bi4iCmsw/versions/wFw6qDQV/shogi-neoforge-26.3-26.3.0.3.jar",
+      "sha1": "b639f1025fc28985aa1f68ea43cc9abcb7784b90",
+      "size": 465094
+    },
+    {
+      "path": "mods/sophisticatedbackpacks-26.3-3.26.26.2276.jar",
+      "url": "https://cdn.modrinth.com/data/TyCTlI4b/versions/M4QUZF2a/sophisticatedbackpacks-26.3-3.26.26.2276.jar",
+      "sha1": "b4758a0d4aeeb9b00036d2c2e57893afbbb8636c",
+      "size": 1397481
+    },
+    {
+      "path": "mods/sophisticatedcore-26.3-1.5.47.2527.jar",
+      "url": "https://cdn.modrinth.com/data/nmoqTijg/versions/t1BArdRy/sophisticatedcore-26.3-1.5.47.2527.jar",
+      "sha1": "3f7a07bb3af7c9b9e5c1efc365a0b854f13772ca",
+      "size": 1890571
+    },
+    {
+      "path": "mods/spark-1.10.199-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/l6YH9Als/versions/u4Ha0T7H/spark-1.10.199-neoforge.jar",
+      "sha1": "62dacce525bee56dac1200612aea31243a23814b",
+      "size": 4993602
+    },
+    {
+      "path": "mods/voicechat-neoforge-2.6.27+26.3.jar",
+      "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/qqFzNjgd/voicechat-neoforge-2.6.27%2B26.3.jar",
+      "sha1": "8e80b80f3f11b956f84433f951e18e141202407d",
+      "size": 4939338
+    },
+    {
+      "path": "mods/waystones-neoforge-26.3-26.3.0.4.jar",
+      "url": "https://cdn.modrinth.com/data/LOpKHB2A/versions/D1XOenHL/waystones-neoforge-26.3-26.3.0.4.jar",
+      "sha1": "33e2fc0f400ad0dec6b5d50228dfbe95f9de9712",
+      "size": 1226932
+    },
+    {
+      "path": "mods/xaerominimap-neoforge-26.3-26.6.3.jar",
+      "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/i4pchAk0/xaerominimap-neoforge-26.3-26.6.3.jar",
+      "sha1": "dbf56109dd8051134b1cc237021eacbb5f4b17c1",
+      "size": 2181584
+    },
+    {
+      "path": "mods/xaeroworldmap-neoforge-26.3-1.47.3.jar",
+      "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/vvz6ueWO/xaeroworldmap-neoforge-26.3-1.47.3.jar",
+      "sha1": "4a5de2e699f45482617133c3ff5bf09004a778f1",
+      "size": 1456227
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "CrariTown",
+  "id": "craritown",
+  "accentColor": "#FF6B1A",
+  "github": {
+    "owner": "Cryyzi",
+    "repo": "craritown-launcher",
+    "branch": "main"
+  },
+  "manifestUrl": "",
+  "hudColor": "#22D3EE",
+  "nameHighlight": "Town",
+  "tagline": "Survie moddée · Technologie · Drones FPV",
+  "discord": {
+    "inviteUrl": "https://discord.gg/prDmrzg6rW",
+    "appId": "",
+    "largeImage": "logo",
+    "buttonLabel": "Rejoindre le Discord"
+  }
+}
