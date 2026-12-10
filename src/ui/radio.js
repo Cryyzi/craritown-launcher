@@ -36,13 +36,25 @@
   let ui = null; // étape en cours
   let setup = null;
 
-  const pads = () => [...(navigator.getGamepads ? navigator.getGamepads() : [])].filter(Boolean);
+  // Source des données : SDL (comme le jeu) via le processus principal, sinon API Gamepad du navigateur.
+  let sdlMode = false;
+  let frame = null;
+  L.onRadioFrame((f) => { frame = f; });
+  const sdlPads = () => (frame ? frame.devices : []).map((d) => {
+    const st = frame.state && frame.state.id === d.id ? frame.state : null;
+    return {
+      index: d.id, id: d.name, guid: d.guid, vendor: d.vendor, product: d.product,
+      axes: st ? st.axes : [], buttons: st ? st.buttons.map((b) => ({ pressed: !!b })) : [],
+    };
+  });
+  const pads = () => (sdlMode ? sdlPads() : [...(navigator.getGamepads ? navigator.getGamepads() : [])].filter(Boolean));
   const pad = () => pads().find((p) => p.index === padIndex) || null;
   const usbOf = (p) => {
+    if (Number.isInteger(p.vendor) && p.vendor > 0) return { vendor: p.vendor, product: p.product };
     const m = /Vendor:\s*([0-9a-f]{4})\s*Product:\s*([0-9a-f]{4})/i.exec(p.id);
     return m ? { vendor: parseInt(m[1], 16), product: parseInt(m[2], 16) } : null;
   };
-  const nameOf = (p) => p.id.replace(/\s*\((STANDARD GAMEPAD\s*)?Vendor:.*\)\s*$/i, '').trim() || p.id;
+  const nameOf = (p) => (sdlMode ? p.id : p.id.replace(/\s*\((STANDARD GAMEPAD\s*)?Vendor:.*\)\s*$/i, '').trim() || p.id);
   const isRadio = (p) => /edgetx|opentx|radiomaster|frsky|taranis|jumper|tbs|tango|mambo|boxer|zorro|tx1[256]|pocket|flysky|betafpv|ethos|rc |radiolink|futaba|spektrum|mt12|gx12/i.test(p.id);
   const usedAxes = () => STICKS.map((s) => setup[s.key] && setup[s.key].axis).filter((a) => Number.isInteger(a));
 
@@ -75,12 +87,13 @@
     if (padIndex == null || !list.some((p) => p.index === padIndex)) {
       const best = list.find(isRadio) || list[0];
       padIndex = best ? best.index : null;
+      if (sdlMode && padIndex != null) L.radioSelect(padIndex);
     }
   }
 
   function showDevice() {
     ui = { name: 'device', key: '', tick: () => {
-      const key = pads().map((p) => p.index + p.id).join('|');
+      const key = pads().map((p) => p.index + p.id + p.axes.length).join('|');
       if (key !== ui.key) { ui.key = key; draw(); }
     } };
     const draw = () => {
@@ -88,7 +101,7 @@
       const list = pads();
       if (!list.length) {
         body.innerHTML = `<p>Branche ta radio en USB et choisis le mode <b>Joystick</b> (ou « USB HID ») sur son écran.</p>
-          <p class="muted small">Ensuite <b>bouge un manche</b> : Windows ne montre la radio au launcher qu'après un mouvement.</p>
+          ${sdlMode ? '' : '<p class="muted small">Ensuite <b>bouge un manche</b> : Windows ne montre la radio au launcher qu\'après un mouvement.</p>'}
           <div class="waiting"><i class="dot"></i>En attente de la radio…</div>`;
         return;
       }
@@ -99,15 +112,17 @@
         <label>Appareil</label>
         <select id="rPad">${list.map((x) => `<option value="${x.index}" ${x.index === padIndex ? 'selected' : ''}>${esc(nameOf(x))}</option>`).join('')}</select>
         <p class="muted small">${p ? `${p.axes.length} voies, ${p.buttons.length} boutons` : ''}${usb ? ` · USB ${usb.vendor.toString(16).padStart(4, '0')}:${usb.product.toString(16).padStart(4, '0')}` : ''}</p>
-        ${!p || usb ? '' : '<p class="muted small">Identifiant USB non fourni par Windows : le launcher retrouvera la radio par son nom.</p>'}
+        ${sdlMode ? '<p class="muted small">Lue comme dans le jeu : mêmes voies, même ordre.</p>'
+          : !p || usb ? '' : '<p class="muted small">Identifiant USB non fourni par Windows : le launcher retrouvera la radio par son nom.</p>'}
         <label>Mode de manches</label>
         <select id="rMode">${Object.keys(MODES).map((m) => `<option value="${m}" ${m === mode ? 'selected' : ''}>Mode ${m.slice(-1)}${m === 'MODE_2' ? ' (le plus courant : gaz à gauche)' : ''}</option>`).join('')}</select>
         <p class="muted small">Bouge les manches : les barres à droite doivent réagir.</p>
-        <div class="dialog-actions"><button id="rStart" ${p ? '' : 'disabled'}>Commencer le réglage</button></div>`;
-      $('rPad').onchange = (e) => { padIndex = +e.target.value; ui.key = ''; };
+        <div class="dialog-actions"><button id="rStart" ${p && p.axes.length ? '' : 'disabled'}>Commencer le réglage</button></div>`;
+      $('rPad').onchange = (e) => { padIndex = +e.target.value; if (sdlMode) L.radioSelect(padIndex); ui.key = ''; };
       $('rStart').onclick = () => {
         const cur = pad();
         setup = { stickMode: $('rMode').value, name: nameOf(cur), axisCount: cur.axes.length, ...(usbOf(cur) || {}), switches: {} };
+        if (sdlMode && cur.guid) setup.guid = cur.guid;
         showStick(0);
       };
     };
@@ -230,6 +245,8 @@
       }
       const key = cand && `${cand.source}${cand.index}:${cand.low}:${cand.high}`;
       if (!cand) { hold = null; return; }
+      const taken = takenBy(cand, sw.key);
+      if (taken) { hold = null; $('rDetect').innerHTML = `<span class="warn">Cette position est déjà utilisée par « ${esc(taken)} ». Choisis un autre inter ou une autre position.</span>`; return; }
       if (!hold || hold.key !== key) { hold = { key, t: now }; return; }
       if (now - hold.t > 400 && (!found || found.key !== key)) {
         found = { ...cand, key };
@@ -237,6 +254,15 @@
         $('rNext').disabled = false;
       }
     } };
+  }
+
+  function takenBy(cand, self) {
+    for (const other of SWITCHES) {
+      const o = setup.switches[other.key];
+      if (other.key === self || !o || o.source !== cand.source || o.index !== cand.index) continue;
+      if (cand.source === 'BUTTON' || (cand.low <= o.high && o.low <= cand.high)) return other.label;
+    }
+    return null;
   }
 
   function describe(s) {
@@ -288,7 +314,10 @@
 
   async function open() {
     setup = null;
+    frame = null;
     dlg.showModal();
+    const res = await L.radioStart().catch(() => ({ ok: false }));
+    sdlMode = !!res.ok;
     const st = await L.radioState().catch(() => ({}));
     $('radioNote').innerHTML = st.pending
       ? `⏳ Un réglage pour « ${esc(st.pending.name)} » attend que le jeu voie la radio une fois.`
@@ -298,7 +327,7 @@
     raf = requestAnimationFrame(loop);
   }
 
-  dlg.addEventListener('close', () => { cancelAnimationFrame(raf); raf = null; ui = null; });
+  dlg.addEventListener('close', () => { cancelAnimationFrame(raf); raf = null; ui = null; if (sdlMode) L.radioStop(); });
   $('radioBtn').onclick = open;
   $('closeRadio').onclick = () => dlg.close();
   L.onRadioApplied((r) => showBanner(`<span>🎮 Réglage radiocommande appliqué à PropWash (${esc(r.name || 'ta radio')}).</span>`));

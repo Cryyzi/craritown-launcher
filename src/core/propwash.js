@@ -154,6 +154,12 @@ function writeProfile(gameDir, device, setup) {
 function apply(gameDir, setup) {
   const hasUsb = Number.isInteger(setup.vendor) && Number.isInteger(setup.product);
   const usb = hasUsb ? `${hex4(setup.vendor)}:${hex4(setup.product)}` : null;
+  // Lu avec SDL comme le jeu : le GUID est déjà le bon.
+  if (/^[0-9a-f]{32}$/i.test(setup.guid || '')) {
+    const device = { guid: setup.guid.toLowerCase(), name: setup.name || '', axes: setup.axisCount };
+    writeProfile(gameDir, device, setup);
+    return { applied: true, guid: device.guid, name: device.name, usb, axisMismatch: false, gameAxes: device.axes };
+  }
   const device = hasUsb ? findDevice(gameDir, usb) || findByName(gameDir, setup.name) : findByName(gameDir, setup.name);
   if (!device) return { applied: false, reason: 'unknown-device', usb };
   writeProfile(gameDir, device, setup);

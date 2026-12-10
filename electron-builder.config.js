@@ -5,6 +5,9 @@ module.exports = {
   appId: `fr.${config.id}.launcher`,
   productName: config.name,
   directories: { output: 'dist' },
+  // @kmamal/sdl (lecture de la radio) : binaire précompilé, à garder hors de l'archive asar et à ne pas recompiler.
+  asarUnpack: ['node_modules/@kmamal/sdl/dist/**'],
+  npmRebuild: false,
   files: ['src/**', 'assets/**', 'launcher.config.json', 'package.json', '!pack/**', '!tools/**', '!assets/brand/**'],
   win: {
     target: [{ target: 'nsis', arch: ['x64'] }],
