@@ -986,7 +986,7 @@ element {
 
 element {
   button_element_executable_block_identifier = cadea6c4-09d2-4459-9901-c3283464a554-1796945035647
-  [executable_action_instance:craritown_join_action][action_type:joinserver] = craritown.hosterfy.eu:25565
+  [executable_action_instance:craritown_join_action][action_type:joinserver] = craritown.hosterfy.eu
   [executable_block:cadea6c4-09d2-4459-9901-c3283464a554-1796945035647][type:generic] = [executables:craritown_join_action;]
   backgroundnormal = [source:local]/config/fancymenu/assets/craritown/btn_primary.png
   backgroundhovered = [source:local]/config/fancymenu/assets/craritown/btn_primary_hover.png

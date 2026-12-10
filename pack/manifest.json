@@ -36,7 +36,7 @@
       "body": "- Ajout de Jade pour voir les infos des machines\n- Mise à jour de PropWash\n- Correction d'un crash au chargement des chunks"
     }
   ],
-  "generatedAt": "2026-12-10T23:41:20.839Z",
+  "generatedAt": "2026-12-10T23:52:40.311Z",
   "files": [
     {
       "path": "config/fancymenu/assets/craritown/bg_base.jpg",
@@ -131,8 +131,8 @@
     {
       "path": "config/fancymenu/customization/craritown_title_screen.txt",
       "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/customization/craritown_title_screen.txt",
-      "sha1": "402dfaab8c6f44b9a4446f89b1a44a4cdc78fc80",
-      "size": 102547
+      "sha1": "a6942cba5b2eb00d0e3aeaa7d7353b13c4f995bd",
+      "size": 102541
     },
     {
       "path": "config/fancymenu/options.txt",
