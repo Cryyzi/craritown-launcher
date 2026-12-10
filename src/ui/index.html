@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Launcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand">
+        <img src="../../assets/icon.png" alt="" class="logo" />
+        <div>
+          <div class="brand-name" id="name">Launcher</div>
+          <div class="brand-sub" id="packInfo">Chargement…</div>
+        </div>
+      </div>
+
+      <div class="account" id="account">
+        <!-- rempli par renderer.js -->
+      </div>
+
+      <button class="discord hidden" id="discordBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>
+        <span><b>Rejoindre le Discord</b><small>Annonces, entraide, events</small></span>
+      </button>
+
+      <div class="side-actions">
+        <button class="link" data-open="game"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg>Dossier du jeu</button>
+        <button class="link" data-open="logs"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Logs</button>
+        <button class="link" id="settingsBtn"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Paramètres</button>
+      </div>
+      <div class="foot" id="foot"></div>
+    </aside>
+
+    <main class="main">
+      <div class="scroll">
+        <section class="hero" id="hero">
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <div class="osd" id="osd"></div>
+          <div class="live" id="live">
+            <div class="live-line" id="liveLine"><i class="dot"></i>Connexion au serveur…</div>
+            <div class="heads" id="heads"></div>
+          </div>
+          <div class="hero-content">
+            <div class="tagline" id="tagline"></div>
+            <div class="hero-title" id="heroTitle">Bienvenue !</div>
+            <div class="server" id="server"></div>
+          </div>
+        </section>
+
+        <section class="news">
+          <h2>Actualités</h2>
+          <div id="featured"></div>
+          <div id="news" class="news-grid"><div class="muted">Chargement…</div></div>
+        </section>
+      </div>
+
+      <div class="banner hidden" id="updateBanner"></div>
+
+      <section class="bottom">
+        <div class="progress-wrap">
+          <div class="status" id="status">Prêt au décollage</div>
+          <div class="bar"><div class="fill" id="fill"></div></div>
+          <div class="sub" id="sub"></div>
+        </div>
+        <button class="play" id="play">JOUER</button>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="settings">
+    <h2>Paramètres</h2>
+    <label>Mémoire allouée : <b id="memLabel"></b></label>
+    <input type="range" id="mem" min="2048" step="512" />
+    <p class="muted small" id="memHint"></p>
+
+    <label class="row"><input type="checkbox" id="quitAfter" /> Fermer le launcher quand le jeu démarre</label>
+    <p class="muted small">Tes mods perso : place-les dans le dossier <b>mods</b> (bouton « Ajouter mes mods »). Le launcher ne les supprime jamais.</p>
+
+    <div class="dialog-actions">
+      <button class="secondary" id="repair">Réparer l'installation</button>
+      <button class="secondary" data-open="mods">Ajouter mes mods</button>
+      <button id="closeSettings">Fermer</button>
+    </div>
+  </dialog>
+
+  <dialog id="article" class="article">
+    <div class="article-img" id="articleImg"></div>
+    <div class="article-body">
+      <span class="tag" id="articleTag"></span>
+      <h2 id="articleTitle"></h2>
+      <div class="d" id="articleDate"></div>
+      <div class="b" id="articleText"></div>
+      <div class="dialog-actions">
+        <button class="secondary hidden" id="articleLink">Ouvrir le lien ↗</button>
+        <button id="closeArticle">Fermer</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

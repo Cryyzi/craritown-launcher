@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A202C"/>
+      <stop offset="1" stop-color="#0B0E13"/>
+    </linearGradient>
+    <linearGradient id="or" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A3D"/>
+      <stop offset="1" stop-color="#FF5A0A"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Badge hexagonal (écrou / pièce mécanique) -->
+  <path d="M256 20 L460 138 L460 374 L256 492 L52 374 L52 138 Z" fill="url(#bg)" stroke="url(#or)" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M256 52 L432 154 L432 358 L256 460 L80 358 L80 154 Z" fill="none" stroke="#FF6B1A" stroke-opacity=".18" stroke-width="3"/>
+
+  <g filter="url(#glow)">
+    <!-- Bras en X -->
+    <g stroke="url(#or)" stroke-width="22" stroke-linecap="round">
+      <line x1="168" y1="168" x2="344" y2="344"/>
+      <line x1="344" y1="168" x2="168" y2="344"/>
+    </g>
+    <!-- Hélices (anneaux + traînées de rotation) -->
+    <g fill="none" stroke="#FF6B1A" stroke-width="9">
+      <circle cx="160" cy="160" r="54"/>
+      <circle cx="352" cy="160" r="54"/>
+      <circle cx="160" cy="352" r="54"/>
+      <circle cx="352" cy="352" r="54"/>
+    </g>
+    <g fill="none" stroke="#FFB27A" stroke-width="7" stroke-linecap="round" opacity=".9">
+      <path d="M124 136 A40 40 0 0 1 184 124"/>
+      <path d="M388 136 A40 40 0 0 0 328 124"/>
+      <path d="M124 376 A40 40 0 0 0 184 388"/>
+      <path d="M388 376 A40 40 0 0 1 328 388"/>
+    </g>
+    <g fill="#FF6B1A">
+      <circle cx="160" cy="160" r="12"/><circle cx="352" cy="160" r="12"/>
+      <circle cx="160" cy="352" r="12"/><circle cx="352" cy="352" r="12"/>
+    </g>
+    <!-- Corps central en engrenage -->
+    <g transform="translate(256 256)">
+      <g fill="url(#or)">
+        <rect x="-11" y="-62" width="22" height="22" rx="3"/>
+        <rect x="-11" y="-62" width="22" height="22" rx="3" transform="rotate(45)"/>
+        <rect x="-11" y="-62" width="22" height="22" rx="3" transform="rotate(90)"/>
+        <rect x="-11" y="-62" width="22" height="22" rx="3" transform="rotate(135)"/>
+        <rect x="-11" y="-62" width="22" height="22" rx="3" transform="rotate(180)"/>
+        <rect x="-11" y="-62" width="22" height="22" rx="3" transform="rotate(225)"/>
+        <rect x="-11" y="-62" width="22" height="22" rx="3" transform="rotate(270)"/>
+        <rect x="-11" y="-62" width="22" height="22" rx="3" transform="rotate(315)"/>
+        <circle r="46"/>
+      </g>
+      <circle r="27" fill="#0B0E13"/>
+      <!-- Caméra FPV -->
+      <circle r="13" fill="#22D3EE"/>
+      <circle r="5" cx="-4" cy="-4" fill="#E0FBFF"/>
+    </g>
+  </g>
+</svg>
