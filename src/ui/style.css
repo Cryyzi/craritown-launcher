@@ -91,8 +91,9 @@ button.link:hover { color: var(--text); border-left-color: var(--accent); backgr
 .tagline:empty { display: none; }
 .hero-title { font: 700 46px var(--display); text-transform: uppercase; letter-spacing: 1px; line-height: 1;
   text-shadow: 0 2px 24px rgba(0,0,0,.7); }
-.server { color: #C3CADA; margin-top: 8px; text-shadow: 0 1px 8px rgba(0,0,0,.9); }
-.server b { color: var(--text); font-weight: 600; }
+.server { color: var(--muted); opacity: .7; font-size: 11.5px; margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.server b { font-weight: 600; }
 
 /* ---- Actualités ---- */
 .news { padding: 8px 40px 20px; }
