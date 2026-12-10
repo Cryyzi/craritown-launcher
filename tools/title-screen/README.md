@@ -22,6 +22,8 @@ Ce que fait l'écran titre :
 2. *Personnalisation → Modifier la mise en page actuelle* : tu déplaces, redimensionnes et changes les éléments à la souris, puis tu enregistres.
 3. Copie les fichiers modifiés de `%APPDATA%\.craritown\config\fancymenu\` vers `pack/files/config/fancymenu/`, puis `npm run pack`, commit et push.
 
+Depuis le 11/12/2026, la disposition du dépôt est celle retouchée en jeu par Thomas : c'est elle qui fait foi. `make_layout.py` ne sert plus qu'à repartir de zéro (il écraserait ces retouches).
+
 ⚠️ Sans l'étape 3, le launcher remet la version du dépôt au prochain lancement.
 
 ## Changer le fond
