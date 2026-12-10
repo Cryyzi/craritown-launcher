@@ -32,7 +32,7 @@ function guidUsb(guid) {
 }
 
 // Dernière ligne « Controller verbunden » des logs du jeu pour ce vendor:product.
-function findInLogs(gameDir, usb) {
+function findInLogs(gameDir, usb, name) {
   const dir = path.join(gameDir, 'logs');
   let files = [];
   try {
@@ -52,11 +52,24 @@ function findInLogs(gameDir, usb) {
     } catch { continue; }
     let found = null;
     for (const m of text.matchAll(re)) {
-      if (`${m[5]}:${m[6]}`.toLowerCase() === usb) found = { guid: m[2].toLowerCase(), name: m[1], axes: +m[3], buttons: +m[4] };
+      const hit = usb ? `${m[5]}:${m[6]}`.toLowerCase() === usb : norm(m[1]) === name;
+      if (hit) found = { guid: m[2].toLowerCase(), name: m[1], axes: +m[3], buttons: +m[4] };
     }
     if (found) return found;
   }
   return null;
+}
+
+// Sans identifiant USB (Windows ne le donne pas toujours au launcher) : recherche par nom.
+const norm = (n) => String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+function findByName(gameDir, name) {
+  const want = norm(name);
+  if (!want) return null;
+  const cfg = readJson(configFile(gameDir));
+  const keys = cfg && cfg.profiles ? Object.keys(cfg.profiles).filter((g) => norm(cfg.profiles[g].name) === want) : [];
+  if (keys.length) return { guid: keys[keys.length - 1], name: cfg.profiles[keys[keys.length - 1]].name, axes: null };
+  const fromLog = findInLogs(gameDir, null, want);
+  return fromLog;
 }
 
 function findDevice(gameDir, usb) {
@@ -139,8 +152,9 @@ function writeProfile(gameDir, device, setup) {
 
 // Applique un réglage. Renvoie { applied: true, ... } ou { applied: false, reason: 'unknown-device' }.
 function apply(gameDir, setup) {
-  const usb = `${hex4(setup.vendor)}:${hex4(setup.product)}`;
-  const device = findDevice(gameDir, usb);
+  const hasUsb = Number.isInteger(setup.vendor) && Number.isInteger(setup.product);
+  const usb = hasUsb ? `${hex4(setup.vendor)}:${hex4(setup.product)}` : null;
+  const device = hasUsb ? findDevice(gameDir, usb) || findByName(gameDir, setup.name) : findByName(gameDir, setup.name);
   if (!device) return { applied: false, reason: 'unknown-device', usb };
   writeProfile(gameDir, device, setup);
   const axisMismatch = device.axes != null && setup.axisCount != null && device.axes !== setup.axisCount;

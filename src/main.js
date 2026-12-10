@@ -209,7 +209,7 @@ ipcMain.handle('radioState', async () => ({
 
 ipcMain.handle('radioSave', async (_e, setup) => {
   if (gameRunning) throw new Error('Ferme Minecraft avant d\'enregistrer : le jeu écraserait le réglage en quittant.');
-  if (!setup || !Number.isInteger(setup.vendor) || !Number.isInteger(setup.product)) throw new Error('Radio non reconnue.');
+  if (!setup || (!Number.isInteger(setup.vendor) && !setup.name)) throw new Error('Radio non reconnue.');
   const res = propwash.apply(gameDir, setup);
   if (res.applied) {
     settings.set('radioPending', undefined);
@@ -217,7 +217,7 @@ ipcMain.handle('radioSave', async (_e, setup) => {
     log(`Radiocommande enregistrée (${res.usb}, GUID ${res.guid})`);
   } else {
     settings.set('radioPending', setup);
-    log(`Radiocommande en attente (${res.usb} jamais vue par le jeu)`);
+    log(`Radiocommande en attente (${res.usb || setup.name} jamais vue par le jeu)`);
   }
   return res;
 });
