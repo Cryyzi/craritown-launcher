@@ -36,8 +36,152 @@
       "body": "- Ajout de Jade pour voir les infos des machines\n- Mise à jour de PropWash\n- Correction d'un crash au chargement des chunks"
     }
   ],
-  "generatedAt": "2026-12-10T12:19:02.513Z",
+  "generatedAt": "2026-12-10T23:12:27.600Z",
   "files": [
+    {
+      "path": "config/fancymenu/assets/craritown/bg_base.jpg",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/bg_base.jpg",
+      "sha1": "ec6fd395d63fd4378997c58380bfb20ecafb77d9",
+      "size": 645090
+    },
+    {
+      "path": "config/fancymenu/assets/craritown/bg_menu.jpg",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/bg_menu.jpg",
+      "sha1": "d7c5cfba96727f74a2c8326c3dbb44583e6ebe04",
+      "size": 52082
+    },
+    {
+      "path": "config/fancymenu/assets/craritown/bg_shade.png",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/bg_shade.png",
+      "sha1": "6e0bc7955583db9ee903d0c9a19dba6440293626",
+      "size": 29316
+    },
+    {
+      "path": "config/fancymenu/assets/craritown/btn.png",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/btn.png",
+      "sha1": "5d311ec0eabd5ffcda2d210d6243aee15b9af557",
+      "size": 235
+    },
+    {
+      "path": "config/fancymenu/assets/craritown/btn_hover.png",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/btn_hover.png",
+      "sha1": "29926bd9f1c6a67e63d455722202b7e213182bf8",
+      "size": 238
+    },
+    {
+      "path": "config/fancymenu/assets/craritown/btn_inactive.png",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/btn_inactive.png",
+      "sha1": "4a0edc631f3239b594bb0069902868c5081d6854",
+      "size": 211
+    },
+    {
+      "path": "config/fancymenu/assets/craritown/btn_primary.png",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/btn_primary.png",
+      "sha1": "b292db637a95769ce75c13cc53425634a563ce86",
+      "size": 260
+    },
+    {
+      "path": "config/fancymenu/assets/craritown/btn_primary_hover.png",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/btn_primary_hover.png",
+      "sha1": "c9f548cd124ced03a045a345d63f13bae9160b2e",
+      "size": 230
+    },
+    {
+      "path": "config/fancymenu/assets/craritown/logo.png",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/logo.png",
+      "sha1": "3afdf3cbd3610c6ed7d407a0534d9b8fdc8e4233",
+      "size": 99695
+    },
+    {
+      "path": "config/fancymenu/assets/craritown/osd_bl.png",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/osd_bl.png",
+      "sha1": "b98ecc7c9d5a27be5ea3aa01fff13e4a7956aa1b",
+      "size": 85
+    },
+    {
+      "path": "config/fancymenu/assets/craritown/osd_br.png",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/osd_br.png",
+      "sha1": "baa57f1ccad4affd09fabf7e2f7b66648f7dbaf0",
+      "size": 93
+    },
+    {
+      "path": "config/fancymenu/assets/craritown/osd_telemetry.png",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/osd_telemetry.png",
+      "sha1": "ae79e95cee6ee06faa76d98bdd4fe128e241131d",
+      "size": 12943
+    },
+    {
+      "path": "config/fancymenu/assets/craritown/osd_tl.png",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/osd_tl.png",
+      "sha1": "84db6163850eaad0ffc4a3aca908d33f7bff6b0f",
+      "size": 84
+    },
+    {
+      "path": "config/fancymenu/assets/craritown/osd_tr.png",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/osd_tr.png",
+      "sha1": "664c31dcd92cbcc78473802071268c93fc9cba06",
+      "size": 86
+    },
+    {
+      "path": "config/fancymenu/customizablemenus.txt",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/customizablemenus.txt",
+      "sha1": "e3167a06439dcccb376f00ead943cd01c90bd576",
+      "size": 75
+    },
+    {
+      "path": "config/fancymenu/customization/craritown_title_screen.txt",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/customization/craritown_title_screen.txt",
+      "sha1": "424925c4f30db5ceaa8c4fcb9f0d0b6b79326e54",
+      "size": 12441
+    },
+    {
+      "path": "config/fancymenu/options.txt",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/options.txt",
+      "sha1": "1f44890826b56cb78358e3f9b6e8d5fb12fc5068",
+      "size": 4972
+    },
+    {
+      "path": "mods/Chunky-NeoForge-1.5.66.jar",
+      "url": "https://cdn.modrinth.com/data/fALzjamp/versions/sDFaDSkE/Chunky-NeoForge-1.5.66.jar",
+      "sha1": "d961dd43479967e343461c044546887a5193c0ef",
+      "size": 441998
+    },
+    {
+      "path": "mods/Jade-mc26.3-NeoForge-26.3.5.jar",
+      "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/dVB8U7Td/Jade-mc26.3-NeoForge-26.3.5.jar",
+      "sha1": "add5199928930724adbe6f9dfaaf646bd1027294",
+      "size": 1084541
+    },
+    {
+      "path": "mods/Mekanism-26.3-10.8.0.homebaked.jar",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/mods/Mekanism-26.3-10.8.0.homebaked.jar",
+      "sha1": "ac1c6f56d1e21e336f9ff961a6777dbb35de4483",
+      "size": 13727215
+    },
+    {
+      "path": "mods/MekanismGenerators-26.3-10.8.0.homebaked.jar",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/mods/MekanismGenerators-26.3-10.8.0.homebaked.jar",
+      "sha1": "c7acdeeacf2faea7be0fff1d974c2e285b7b39ed",
+      "size": 1130140
+    },
+    {
+      "path": "mods/MekanismTools-26.3-10.8.0.homebaked.jar",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/mods/MekanismTools-26.3-10.8.0.homebaked.jar",
+      "sha1": "b0be51521255b937a5679694e052696cf73697b9",
+      "size": 534068
+    },
+    {
+      "path": "mods/Modern-Dynamics-26.3.1.jar",
+      "url": "https://cdn.modrinth.com/data/fMpvLrnF/versions/g9RPRc85/Modern-Dynamics-26.3.1.jar",
+      "sha1": "35789678837fd9605c7fcff6ed5170cafcd274bf",
+      "size": 702192
+    },
+    {
+      "path": "mods/Powah-9.0.0-alpha.jar",
+      "url": "https://cdn.modrinth.com/data/KZO4S4DO/versions/1vM3AToD/Powah-9.0.0-alpha.jar",
+      "sha1": "4f52453f62bef348e51b075c6e89b51302daa63a",
+      "size": 2698147
+    },
     {
       "path": "mods/appleskin-neoforge-mc26.3-3.0.10.jar",
       "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/6vok7cLb/appleskin-neoforge-mc26.3-3.0.10.jar",
@@ -55,12 +199,6 @@
       "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/7DRZpQu0/balm-neoforge-26.3-26.3.0.4.jar",
       "sha1": "fe0489422af1c3a3df6a3c75389e1af88cf61b4c",
       "size": 1191270
-    },
-    {
-      "path": "mods/Chunky-NeoForge-1.5.66.jar",
-      "url": "https://cdn.modrinth.com/data/fALzjamp/versions/sDFaDSkE/Chunky-NeoForge-1.5.66.jar",
-      "sha1": "d961dd43479967e343461c044546887a5193c0ef",
-      "size": 441998
     },
     {
       "path": "mods/cloth-config-neoforge-26.3.161.jar",
@@ -93,6 +231,12 @@
       "size": 6437652
     },
     {
+      "path": "mods/fancymenu_neoforge_3.11.2_MC_26.3.jar",
+      "url": "https://cdn.modrinth.com/data/Wq5SjeWM/versions/bEMdCbdW/fancymenu_neoforge_3.11.2_MC_26.3.jar",
+      "sha1": "f9028595c341a8318ef82857af4c56a59f182489",
+      "size": 38088275
+    },
+    {
       "path": "mods/ferritecore-9.0.0-neoforge.jar",
       "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/LtVvw4uS/ferritecore-9.0.0-neoforge.jar",
       "sha1": "b8bfb14ba6ce7068aae08c3a132ca40bda6bd143",
@@ -105,34 +249,22 @@
       "size": 5327448
     },
     {
-      "path": "mods/Jade-mc26.3-NeoForge-26.3.5.jar",
-      "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/dVB8U7Td/Jade-mc26.3-NeoForge-26.3.5.jar",
-      "sha1": "add5199928930724adbe6f9dfaaf646bd1027294",
-      "size": 1084541
-    },
-    {
       "path": "mods/jei-26.3-neoforge-31.25.0.136.jar",
       "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/h0ChCCm1/jei-26.3-neoforge-31.25.0.136.jar",
       "sha1": "550363026ee8cd5610da4b974155b6bf03590988",
       "size": 7135063
     },
     {
-      "path": "mods/Mekanism-26.3-10.8.0.homebaked.jar",
-      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/mods/Mekanism-26.3-10.8.0.homebaked.jar",
-      "sha1": "ac1c6f56d1e21e336f9ff961a6777dbb35de4483",
-      "size": 13727215
+      "path": "mods/konkrete_neoforge_1.11.1_MC_26.3.jar",
+      "url": "https://cdn.modrinth.com/data/J81TRJWm/versions/LHlMMPu1/konkrete_neoforge_1.11.1_MC_26.3.jar",
+      "sha1": "a5ebf03fa038d739c6adcabe4552d50c87ae06b6",
+      "size": 580901
     },
     {
-      "path": "mods/MekanismGenerators-26.3-10.8.0.homebaked.jar",
-      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/mods/MekanismGenerators-26.3-10.8.0.homebaked.jar",
-      "sha1": "c7acdeeacf2faea7be0fff1d974c2e285b7b39ed",
-      "size": 1130140
-    },
-    {
-      "path": "mods/MekanismTools-26.3-10.8.0.homebaked.jar",
-      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/mods/MekanismTools-26.3-10.8.0.homebaked.jar",
-      "sha1": "b0be51521255b937a5679694e052696cf73697b9",
-      "size": 534068
+      "path": "mods/melody_neoforge_1.0.17_MC_26.3.jar",
+      "url": "https://cdn.modrinth.com/data/CVT4pFB2/versions/2saEF7mZ/melody_neoforge_1.0.17_MC_26.3.jar",
+      "sha1": "7272d8c3439b085eaf7edd7e9d869414975ed0e3",
+      "size": 46993
     },
     {
       "path": "mods/mezz_config-26.3-neoforge-0.7.3-standalone.jar",
@@ -141,22 +273,10 @@
       "size": 347853
     },
     {
-      "path": "mods/Modern-Dynamics-26.3.1.jar",
-      "url": "https://cdn.modrinth.com/data/fMpvLrnF/versions/g9RPRc85/Modern-Dynamics-26.3.1.jar",
-      "sha1": "35789678837fd9605c7fcff6ed5170cafcd274bf",
-      "size": 702192
-    },
-    {
       "path": "mods/open-parties-and-claims-neoforge-26.3-0.34.1.jar",
       "url": "https://cdn.modrinth.com/data/gF3BGWvG/versions/AJk0UZWH/open-parties-and-claims-neoforge-26.3-0.34.1.jar",
       "sha1": "e4a1bb6b4dd7fd5bbbbbf7fd6762748d1f780ef6",
       "size": 2050430
-    },
-    {
-      "path": "mods/Powah-9.0.0-alpha.jar",
-      "url": "https://cdn.modrinth.com/data/KZO4S4DO/versions/1vM3AToD/Powah-9.0.0-alpha.jar",
-      "sha1": "4f52453f62bef348e51b075c6e89b51302daa63a",
-      "size": 2698147
     },
     {
       "path": "mods/propwash-neoforge-26.3-0.6.0.jar",
