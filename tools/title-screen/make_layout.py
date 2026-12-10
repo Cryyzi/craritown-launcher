@@ -46,9 +46,7 @@ def text(eid, src, anchor, x, y, w, h):
 ph = lambda name, **v: '{"placeholder":"%s","values":{%s}}' % (name, ",".join('"%s":"%s"' % kv for kv in v.items()))
 
 els = []
-# Calques animés au-dessus du fond : drones (parallaxe), voile sombre côté menu
-els.append(image("craritown_drones", "bg_drones.png", "top-left", 0, 0, "%guiwidth%", "%guiheight%",
-                 enable_parallax="true", parallax_intensity_x="0.035", parallax_intensity_y="0.025", invert_parallax="true"))
+# Voile sombre côté menu, au-dessus du fond peint (assets/brand/key-art.jpg)
 els.append(image("craritown_shade", "bg_shade.png", "top-left", 0, 0, "%guiwidth%", "%guiheight%"))
 # Habillage OSD (lunettes FPV)
 els.append(image("craritown_osd_tl", "osd_tl.png", "top-left", 8, 8, 12, 12))
@@ -97,8 +95,8 @@ meta = {
     "randommode": "false", "randomgroup": "1", "randomonlyfirsttime": "false", "layout_index": "0",
 }
 bg = {"background_type": "image", "instance_identifier": "craritown_background", "image_path": A + "bg_base.jpg",
-      "slide": "false", "repeat_texture": "false", "parallax": "true", "parallax_intensity_x": "0.012",
-      "parallax_intensity_y": "0.012", "invert_parallax": "false", "show_background": "true"}
+      "slide": "false", "repeat_texture": "false", "parallax": "true", "parallax_intensity_x": "0.02",
+      "parallax_intensity_y": "0.015", "invert_parallax": "false", "show_background": "true"}
 
 def block(t, props):
     return t + " {\n" + "".join("  %s = %s\n" % (k, v) for k, v in props.items()) + "}\n"

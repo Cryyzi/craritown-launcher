@@ -36,25 +36,19 @@
       "body": "- Ajout de Jade pour voir les infos des machines\n- Mise à jour de PropWash\n- Correction d'un crash au chargement des chunks"
     }
   ],
-  "generatedAt": "2026-12-10T22:54:06.087Z",
+  "generatedAt": "2026-12-10T23:12:27.600Z",
   "files": [
     {
       "path": "config/fancymenu/assets/craritown/bg_base.jpg",
       "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/bg_base.jpg",
-      "sha1": "65632d5de701c23a6919f109374e3a9d8f2410c9",
-      "size": 145621
-    },
-    {
-      "path": "config/fancymenu/assets/craritown/bg_drones.png",
-      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/bg_drones.png",
-      "sha1": "1eeb5325d668a4532004e6a2c1600c2b926380f8",
-      "size": 352675
+      "sha1": "ec6fd395d63fd4378997c58380bfb20ecafb77d9",
+      "size": 645090
     },
     {
       "path": "config/fancymenu/assets/craritown/bg_menu.jpg",
       "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/assets/craritown/bg_menu.jpg",
-      "sha1": "893b2b36025ae5a08118108201c5a9f538ca94c8",
-      "size": 28052
+      "sha1": "d7c5cfba96727f74a2c8326c3dbb44583e6ebe04",
+      "size": 52082
     },
     {
       "path": "config/fancymenu/assets/craritown/bg_shade.png",
@@ -137,8 +131,8 @@
     {
       "path": "config/fancymenu/customization/craritown_title_screen.txt",
       "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/config/fancymenu/customization/craritown_title_screen.txt",
-      "sha1": "ac5101efce022d901e4ae8710b42c07feca4bdb1",
-      "size": 12894
+      "sha1": "424925c4f30db5ceaa8c4fcb9f0d0b6b79326e54",
+      "size": 12441
     },
     {
       "path": "config/fancymenu/options.txt",

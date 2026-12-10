@@ -8,13 +8,13 @@ Tout ce qu'il faut est dans `pack/files/config/fancymenu/` :
 | `customization/craritown_title_screen.txt` | La mise en page de l'écran titre |
 | `customizablemenus.txt` | Active la personnalisation de l'écran titre |
 | `options.txt` | Réglages FancyMenu : pas de barre d'édition chez les joueurs, boutons CrariTown dans **tous** les menus, fond `bg_menu.jpg` dans les sous-menus |
-| `assets/craritown/` | Images : fond, drones, logo, boutons, coins OSD |
+| `assets/craritown/` | Images : fond peint, logo, boutons, coins OSD |
 
 Ce que fait l'écran titre :
 - **REJOINDRE CRARITOWN** connecte directement à `craritown.hosterfy.eu:25565`.
 - Solo, Multijoueur, Mods, Options et Quitter, habillés aux couleurs CrariTown. Realms, Langue, Accessibilité, Amis, le logo Minecraft et le texte jaune sont masqués.
 - En bas à gauche, le statut du serveur en direct : **EN LIGNE · joueurs · ping**, ou **SERVEUR HORS LIGNE**.
-- Les drones bougent légèrement avec la souris (parallaxe).
+- Le fond peint (`assets/brand/key-art.jpg`, généré avec Canva) bouge légèrement avec la souris (parallaxe).
 
 ## Retoucher l'écran titre en jeu
 
@@ -24,7 +24,16 @@ Ce que fait l'écran titre :
 
 ⚠️ Sans l'étape 3, le launcher remet la version du dépôt au prochain lancement.
 
-## Régénérer les images
+## Changer le fond
+
+Le fond vient de `assets/brand/key-art.jpg` (illustration Canva, 2720×1536). Pour en mettre un autre :
+
+```bash
+convert nouveau-fond.png -resize 2560x1440^ -gravity center -extent 2560x1440 -quality 90 pack/files/config/fancymenu/assets/craritown/bg_base.jpg
+convert pack/files/config/fancymenu/assets/craritown/bg_base.jpg -resize 1280x720 -blur 0x6 -fill '#0B0E13' -colorize 55% -quality 88 pack/files/config/fancymenu/assets/craritown/bg_menu.jpg
+```
+
+## Régénérer les images vectorielles (ancien fond, logo, boutons)
 
 ```bash
 node tools/title-screen/scene.js /tmp/ts            # SVG du fond, des drones et du voile
