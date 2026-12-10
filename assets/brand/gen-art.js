@@ -192,6 +192,10 @@ const scenes = {
   },
 };
 
+// Réutilisé par tools/title-screen/scene.js (fond de l'écran titre).
+module.exports = { C, gear, sky, blocks, factory, drone, gate, hud, svg, setSeed: (v) => { seed = v; }, rnd: () => rnd() };
+if (require.main !== module) return;
+
 const out = process.argv[2] || path.join(__dirname, 'out');
 fs.mkdirSync(out, { recursive: true });
 for (const [name, fn] of Object.entries(scenes)) {

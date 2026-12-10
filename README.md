@@ -104,6 +104,10 @@ La **première** actu de la liste est mise en avant en grand, et les suivantes s
 - Pour publier une actu : modifie `pack.json`, puis `npm run pack` et `git push`. Pas besoin de recompiler le launcher.
 - Les images d'exemple fournies sont à remplacer par les tiennes. Des captures d'écran de ton serveur rendent très bien.
 
+## 2 ter. L'écran titre du jeu
+
+L'écran titre aux couleurs CrariTown (logo, fond animé, bouton **REJOINDRE CRARITOWN**, statut du serveur) est fait avec **FancyMenu** et se trouve dans `pack/files/config/fancymenu/`. Pour le retoucher en jeu (**Ctrl + Alt + C** sur l'écran titre) ou régénérer les images, voir `tools/title-screen/README.md`.
+
 ## 3. Publier une mise à jour du modpack
 
 À chaque modification (ajout, suppression ou mise à jour d'un mod) :

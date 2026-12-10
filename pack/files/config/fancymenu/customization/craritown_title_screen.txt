@@ -1,0 +1,519 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = title_screen
+  render_custom_elements_behind_vanilla = true
+  last_edited_time = 1796943094479
+  is_enabled = true
+  widget_identifier_revision = 2
+  randommode = false
+  randomgroup = 1
+  randomonlyfirsttime = false
+  layout_index = 0
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = false
+}
+
+menu_background {
+  background_type = image
+  instance_identifier = craritown_background
+  image_path = [source:local]/config/fancymenu/assets/craritown/bg_base.jpg
+  slide = false
+  repeat_texture = false
+  parallax = true
+  parallax_intensity_x = 0.012
+  parallax_intensity_y = 0.012
+  invert_parallax = false
+  show_background = true
+}
+
+element {
+  element_type = image
+  instance_identifier = craritown_drones
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = %guiwidth%
+  height = %guiheight%
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  source = [source:local]/config/fancymenu/assets/craritown/bg_drones.png
+  enable_parallax = true
+  parallax_intensity_x = 0.035
+  parallax_intensity_y = 0.025
+  invert_parallax = true
+}
+
+element {
+  element_type = image
+  instance_identifier = craritown_shade
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = %guiwidth%
+  height = %guiheight%
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  source = [source:local]/config/fancymenu/assets/craritown/bg_shade.png
+}
+
+element {
+  element_type = image
+  instance_identifier = craritown_osd_tl
+  anchor_point = top-left
+  x = 8
+  y = 8
+  width = 12
+  height = 12
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  source = [source:local]/config/fancymenu/assets/craritown/osd_tl.png
+}
+
+element {
+  element_type = image
+  instance_identifier = craritown_osd_tr
+  anchor_point = top-right
+  x = -20
+  y = 8
+  width = 12
+  height = 12
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  source = [source:local]/config/fancymenu/assets/craritown/osd_tr.png
+}
+
+element {
+  element_type = image
+  instance_identifier = craritown_osd_bl
+  anchor_point = bottom-left
+  x = 8
+  y = -32
+  width = 12
+  height = 12
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  source = [source:local]/config/fancymenu/assets/craritown/osd_bl.png
+}
+
+element {
+  element_type = image
+  instance_identifier = craritown_osd_br
+  anchor_point = bottom-right
+  x = -20
+  y = -32
+  width = 12
+  height = 12
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  source = [source:local]/config/fancymenu/assets/craritown/osd_br.png
+}
+
+element {
+  element_type = image
+  instance_identifier = craritown_osd_telemetry
+  anchor_point = top-right
+  x = -124
+  y = 11
+  width = 98
+  height = 4
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  source = [source:local]/config/fancymenu/assets/craritown/osd_telemetry.png
+}
+
+element {
+  element_type = image
+  instance_identifier = craritown_logo
+  anchor_point = top-left
+  x = 22
+  y = 20
+  width = 160
+  height = 38
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  source = [source:local]/config/fancymenu/assets/craritown/logo.png
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = craritown_join_button
+  anchor_point = mid-left
+  x = 24
+  y = -34
+  width = 150
+  height = 24
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  label = REJOINDRE CRARITOWN
+  navigatable = true
+  description = Connexion directe à craritown.hosterfy.eu
+  backgroundnormal = [source:local]/config/fancymenu/assets/craritown/btn_primary.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/craritown/btn_primary_hover.png
+  label_base_color = #1A0D05
+  label_hover_color = #0B0E13
+  label_shadow = false
+  nine_slice_custom_background = true
+  nine_slice_border_x = 6
+  nine_slice_border_y = 6
+  [executable_action_instance:craritown_join_action][action_type:joinserver] = craritown.hosterfy.eu:25565
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_singleplayer_button
+  anchor_point = mid-left
+  x = 24
+  y = -4
+  width = 150
+  height = 18
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/craritown/btn.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/craritown/btn_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/craritown/btn_inactive.png
+  label_base_color = #E8ECF2
+  label_hover_color = #FFB27A
+  label_shadow = true
+  nine_slice_custom_background = true
+  nine_slice_border_x = 6
+  nine_slice_border_y = 6
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_multiplayer_button
+  anchor_point = mid-left
+  x = 24
+  y = 17
+  width = 150
+  height = 18
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/craritown/btn.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/craritown/btn_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/craritown/btn_inactive.png
+  label_base_color = #E8ECF2
+  label_hover_color = #FFB27A
+  label_shadow = true
+  nine_slice_custom_background = true
+  nine_slice_border_x = 6
+  nine_slice_border_y = 6
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = craritown_mods_button
+  anchor_point = mid-left
+  x = 24
+  y = 38
+  width = 150
+  height = 18
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  label = Mods
+  navigatable = true
+  backgroundnormal = [source:local]/config/fancymenu/assets/craritown/btn.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/craritown/btn_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/craritown/btn_inactive.png
+  label_base_color = #E8ECF2
+  label_hover_color = #FFB27A
+  label_shadow = true
+  nine_slice_custom_background = true
+  nine_slice_border_x = 6
+  nine_slice_border_y = 6
+  [executable_action_instance:craritown_mods_action][action_type:mimicbutton] = title_screen:titlescreen_mods_button
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_options_button
+  anchor_point = mid-left
+  x = 24
+  y = 59
+  width = 73
+  height = 18
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/craritown/btn.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/craritown/btn_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/craritown/btn_inactive.png
+  label_base_color = #E8ECF2
+  label_hover_color = #FFB27A
+  label_shadow = true
+  nine_slice_custom_background = true
+  nine_slice_border_x = 6
+  nine_slice_border_y = 6
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_quit_button
+  anchor_point = mid-left
+  x = 101
+  y = 59
+  width = 73
+  height = 18
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  is_hidden = false
+  backgroundnormal = [source:local]/config/fancymenu/assets/craritown/btn.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/craritown/btn_hover.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/craritown/btn_inactive.png
+  label_base_color = #E8ECF2
+  label_hover_color = #FFB27A
+  label_shadow = true
+  nine_slice_custom_background = true
+  nine_slice_border_x = 6
+  nine_slice_border_y = 6
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = titlescreen_mods_button
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_realms_button
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_language_button
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_accessibility_button
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_playdemo_button
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_logo_widget
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_splash_widget
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_realms_notification_icons_widget
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_branding_widget
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = 478370
+  anchor_point = vanilla
+  x = 0
+  y = 0
+  width = 0
+  height = 0
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  is_hidden = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = craritown_server_host
+  anchor_point = bottom-left
+  x = 24
+  y = -56
+  width = 300
+  height = 22
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  source = §7craritown.hosterfy.eu
+  source_mode = direct
+  interactable = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  grabber_color_normal = #00000000
+  grabber_color_hover = #00000000
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = craritown_server_online
+  anchor_point = bottom-left
+  x = 24
+  y = -44
+  width = 300
+  height = 22
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  source = §b■ §fEN LIGNE §8· §f{"placeholder":"serverplayercount","values":{"ip":"craritown.hosterfy.eu:25565"}} §7joueurs §8· §f{"placeholder":"serverping","values":{"ip":"craritown.hosterfy.eu:25565"}} §7ms
+  source_mode = direct
+  interactable = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  grabber_color_normal = #00000000
+  grabber_color_hover = #00000000
+  [loading_requirement:fancymenu_loading_requirement_is_server_online][requirement_mode:if][req_id:craritown_req_if] = craritown.hosterfy.eu:25565
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = craritown_server_offline
+  anchor_point = bottom-left
+  x = 24
+  y = -44
+  width = 300
+  height = 22
+  stay_on_screen = false
+  appearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  source = §c■ §fSERVEUR HORS LIGNE
+  source_mode = direct
+  interactable = false
+  auto_line_wrapping = false
+  remove_html_breaks = true
+  grabber_color_normal = #00000000
+  grabber_color_hover = #00000000
+  [loading_requirement:fancymenu_loading_requirement_is_server_online][requirement_mode:if_not][req_id:craritown_req_if_not] = craritown.hosterfy.eu:25565
+}
+
