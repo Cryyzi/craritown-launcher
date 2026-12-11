@@ -61,7 +61,7 @@ primary = common("craritown_join_button", "custom_button", "mid-left", COL_X, -3
                  label="REJOINDRE CRARITOWN", navigatable="true",
                  description="Connexion directe à %s" % SERVER.split(":")[0])
 primary.update(btn_style(True)); primary.update(nine())
-primary["[executable_action_instance:craritown_join_action][action_type:joinserver]"] = SERVER
+primary["[executable_action_instance:craritown_join_action][action_type:joinserver]"] = SERVER.split(":")[0]  # même adresse que celle ajoutée par le launcher, sinon doublon dans la liste
 els.append(("element", primary))
 # Boutons vanilla repositionnés et habillés
 y = -4
