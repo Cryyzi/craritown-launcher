@@ -36,7 +36,7 @@
       "body": "- Ajout de Jade pour voir les infos des machines\n- Mise à jour de PropWash\n- Correction d'un crash au chargement des chunks"
     }
   ],
-  "generatedAt": "2026-12-10T23:52:40.311Z",
+  "generatedAt": "2026-12-13T13:32:27.954Z",
   "files": [
     {
       "path": "config/fancymenu/assets/craritown/bg_base.jpg",
@@ -205,6 +205,12 @@
       "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/KWfYVFYi/cloth-config-neoforge-26.3.161.jar",
       "sha1": "ee5ebff4e0894793fb82f21aa3a2ea332064bef4",
       "size": 1135678
+    },
+    {
+      "path": "mods/craritown_minions-26.3-0.12.0.jar",
+      "url": "https://raw.githubusercontent.com/Cryyzi/craritown-launcher/main/pack/files/mods/craritown_minions-26.3-0.12.0.jar",
+      "sha1": "c7eae6ce65d6fe3fa34980d00bb17f3107c445c3",
+      "size": 265862
     },
     {
       "path": "mods/easy_npc-neoforge-26.3-7.21.0.jar",
